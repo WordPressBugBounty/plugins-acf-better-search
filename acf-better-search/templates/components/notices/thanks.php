@@ -3,6 +3,7 @@
  * Notice displayed in admin panel.
  *
  * @var string $ajax_url     URL of admin-ajax.
+ * @var string $ajax_nonce   Token for AJAX request.
  * @var string $close_action Action using in WP Ajax.
  *
  * @package ACF: Better Search
@@ -14,6 +15,7 @@
 	data-notice="acf-better-search"
 	data-notice-action="<?php echo esc_attr( $close_action ); ?>"
 	data-notice-url="<?php echo esc_attr( $ajax_url ); ?>"
+	data-notice-nonce="<?php echo esc_attr( $ajax_nonce ); ?>"
 >
 	<div class="acfbsContent acfbsContent--notice">
 		<h4>

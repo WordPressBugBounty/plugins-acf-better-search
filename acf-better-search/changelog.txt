@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 4.5.2 (2026-12-18) =
+* `[Security]` Added permission checks to AJAX handlers used for dismissing admin notices (thanks to `Priyanshu Kumar Thakur` for the report)
+* `[Added]` Support for WordPress 7.2
+
 = 4.5.1 (2026-08-18) =
 * `[Added]` Support for WordPress 7.1
 

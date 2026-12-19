@@ -51,9 +51,7 @@ class AcfRequiredNotice extends NoticeAbstract implements NoticeInterface {
 	 * @return mixed[]
 	 */
 	public function get_vars_for_view(): array {
-		return [
-			'ajax_url' => admin_url( 'admin-ajax.php' ),
-		];
+		return [];
 	}
 
 	/**

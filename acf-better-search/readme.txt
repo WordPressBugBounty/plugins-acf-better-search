@@ -3,9 +3,9 @@ Contributors: mateuszgbiorczyk
 Donate link: https://ko-fi.com/gbiorczyk/?utm_source=acf-better-search&utm_medium=readme-donate
 Tags: acf search, advanced custom fields, better search, extended search, search
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.5.1
+Stable tag: 4.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,6 +94,10 @@ This is all very important to us and allows us to do even better things for you!
 1. Screenshot of the options panel
 
 == Changelog ==
+
+= 4.5.2 (2026-12-18) =
+* `[Security]` Added permission checks to AJAX handlers used for dismissing admin notices (thanks to `Priyanshu Kumar Thakur` for the report)
+* `[Added]` Support for WordPress 7.2
 
 = 4.5.1 (2026-08-18) =
 * `[Added]` Support for WordPress 7.1

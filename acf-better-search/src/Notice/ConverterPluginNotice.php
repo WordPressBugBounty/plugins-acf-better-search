@@ -65,7 +65,6 @@ class ConverterPluginNotice extends NoticeAbstract implements NoticeInterface {
 	 */
 	public function get_vars_for_view(): array {
 		return [
-			'ajax_url'     => admin_url( 'admin-ajax.php' ),
 			'close_action' => self::NOTICE_OPTION,
 		];
 	}

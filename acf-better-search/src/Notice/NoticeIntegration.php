@@ -21,9 +21,12 @@ class NoticeIntegration implements HookableInterface {
 	 */
 	private $notice;
 
+	private string $notice_name;
+
 	public function __construct( PluginInfo $plugin_info, NoticeInterface $notice ) {
 		$this->plugin_info = $plugin_info;
 		$this->notice      = $notice;
+		$this->notice_name = sprintf( 'acfbs_notice_%s', $notice->get_option_name() );
 	}
 
 	/**
@@ -33,7 +36,7 @@ class NoticeIntegration implements HookableInterface {
 		add_action( 'admin_init', [ $this, 'init_notice_hooks' ] );
 
 		if ( $ajax_action = $this->notice->get_ajax_action_to_disable() ) {
-			add_action( 'wp_ajax_' . $ajax_action, [ $this, 'set_disable_value' ] );
+			add_action( 'wp_ajax_' . $ajax_action, [ $this, 'handle_ajax_disable' ] );
 		}
 	}
 
@@ -67,6 +70,9 @@ class NoticeIntegration implements HookableInterface {
 			return;
 		}
 
+		$view_vars['ajax_url']   = admin_url( 'admin-ajax.php' );
+		$view_vars['ajax_nonce'] = wp_create_nonce( $this->notice_name );
+
 		( new ViewLoader( $this->plugin_info ) )->load_view(
 			$this->notice->get_output_path(),
 			$view_vars
@@ -87,6 +93,19 @@ class NoticeIntegration implements HookableInterface {
 		}
 
 		add_option( $notice_name, $default_value );
+	}
+
+	/**
+	 * @internal
+	 */
+	public function handle_ajax_disable(): void {
+		check_ajax_referer( $this->notice_name, 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		$this->set_disable_value();
 	}
 
 	/**
